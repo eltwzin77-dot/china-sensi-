@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UCHINAZ SENSI IA BASIC</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:
+radial-gradient(circle at top,#34115f 0%,#12051f 40%,#050510 100%);
+min-height:100vh;
+font-family:'Inter',sans-serif;
+color:white;
+overflow-x:hidden;
+}
+
+/* FUNDO */
+
+body::before{
+content:"";
+position:fixed;
+width:500px;
+height:500px;
+background:#7c3aed;
+filter:blur(180px);
+opacity:.18;
+top:-150px;
+left:-150px;
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+width:450px;
+height:450px;
+background:#00f5d4;
+filter:blur(180px);
+opacity:.12;
+bottom:-150px;
+right:-150px;
+z-index:-1;
+}
+
+/* TÍTULO */
+
+.orbitron{
+font-family:'Orbitron',sans-serif;
+}
+
+.titulo-top{
+
+background:linear-gradient(
+90deg,
+#7c3aed,
+#ff0080,
+#00f5d4,
+#ffffff
+);
+
+background-size:400% 400%;
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+animation:brilho 6s ease infinite;
+
+text-shadow:
+0 0 5px rgba(255,255,255,.5),
+0 0 10px #7928ca,
+0 0 20px #7928ca,
+0 0 35px #ff0080,
+0 0 45px #00f5d4;
+
+}
+
+@keyframes brilho{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* CARDS */
+
+.card{
+
+background:
+linear-gradient(
+145deg,
+rgba(20,20,40,.88),
+rgba(10,10,25,.96)
+);
+
+border:1px solid rgba(0,245,212,.15);
+
+backdrop-filter:blur(14px);
+
+box-shadow:
+0 0 20px rgba(121,40,202,.15),
+0 0 40px rgba(0,245,212,.05);
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+0 0 25px rgba(121,40,202,.3),
+0 0 50px rgba(0,245,212,.15);
+
+}
+
+/* BOTÕES */
+
+.btn{
+transition:.25s;
+}
+
+.btn:hover{
+transform:translateY(-2px) scale(1.02);
+}
+
+.btn-ia{
+
+background:
+linear-gradient(
+90deg,
+#00f5d4,
+#00b4d8,
+#7c3aed
+);
+
+background-size:300% 300%;
+
+animation:gradientMove 4s ease infinite;
+
+color:#fff;
+
+font-weight:900;
+
+letter-spacing:2px;
+
+}
+
+@keyframes gradientMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+.btn-ia:hover{
+box-shadow:0 0 25px rgba(0,245,212,.6);
+}
+
+.active{
+border:2px solid #00f5d4 !important;
+background:#00f5d420 !important;
+box-shadow:0 0 18px rgba(0,245,212,.35);
+}
+
+/* RESULTADOS */
+
+.result-card{
+
+background:
+linear-gradient(
+145deg,
+#111122,
+#191933
+);
+
+border:1px solid rgba(0,245,212,.2);
+
+box-shadow:
+0 0 15px rgba(0,245,212,.08);
+
+transition:.25s;
+
+}
+
+.result-card:hover{
+
+transform:scale(1.04);
+
+box-shadow:
+0 0 25px rgba(0,245,212,.25);
+
+}
+
+.anim{
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+box-shadow:0 0 0 0 rgba(0,245,212,.4);
+}
+
+70%{
+box-shadow:0 0 0 15px rgba(0,245,212,0);
+}
+
+100%{
+box-shadow:0 0 0 0 rgba(0,245,212,0);
+}
+
+}
+
+select{
+color:white;
+}
+
+option{
+background:#111122;
+color:white;
+}
+
+.fade{
+animation:fade .5s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(10px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="max-w-6xl mx-auto p-4 md:p-8">
+
+<!-- TOPO -->
+
+<div class="text-center mb-10 fade">
+
+<h1 class="orbitron titulo-top text-5xl md:text-7xl font-black text-center">
+UCHINAZ SENSI
+</h1>
+
+<div class="flex justify-center mt-4">
+
+<div class="px-6 py-2 rounded-full border border-cyan-400 bg-cyan-400/10 shadow-[0_0_20px_rgba(0,245,212,0.5)]">
+
+<p class="font-black text-cyan-300 tracking-widest text-sm md:text-base">
+⚡ IA BASIC FREE FIRE ⚡
+</p>
+
+</div>
+
+</div>
+
+<p class="mt-5 text-gray-300 text-lg md:text-2xl font-bold">
+🔥 GERADOR INTELIGENTE DE SENSIBILIDADE 🔥
+</p>
+
+<div class="mt-5 h-[3px] rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-400 w-2/3 mx-auto"></div>
+
+</div>
+
+<!-- CARD PRINCIPAL -->
+
+<div class="card rounded-3xl p-5 md:p-8 fade">
+
+<!-- CELULAR -->
+
+<div class="mb-8">
+
+<h2 class="text-center text-2xl font-black text-yellow-400 mb-4">
+📱 ESCOLHA SEU CELULAR
+</h2>
+
+<select id="celular"
+class="w-full bg-[#111122] border border-gray-700 rounded-2xl p-4 text-lg font-bold outline-none">
+
+<optgroup label="SAMSUNG">
+<option>Samsung S24 Ultra</option>
+<option>Samsung S23 Ultra</option>
+<option>Samsung A55</option>
+<option>Samsung A34</option>
+<option>Samsung A15</option>
+</optgroup>
+
+<optgroup label="XIAOMI / REDMI / POCO">
+<option>Redmi Note 13 Pro</option>
+<option>POCO X6 Pro</option>
+<option>POCO X3 Pro</option>
+<option>Xiaomi 14</option>
+</optgroup>
+
+<optgroup label="MOTOROLA">
+<option>Moto Edge 50</option>
+<option>Moto G84</option>
+<option>Moto G54</option>
+</optgroup>
+
+<optgroup label="IPHONE">
+<option>iPhone 15 Pro Max</option>
+<option>iPhone 14 Pro Max</option>
+<option>iPhone 13 Pro Max</option>
+<option>iPhone 12</option>
+</optgroup>
+
+<optgroup label="INFINIX">
+<option>Infinix Note 40</option>
+<option>Infinix Hot 40</option>
+</optgroup>
+
+</select>
+
+</div>
+
+<!-- CONFIG -->
+
+<div class="grid md:grid-cols-2 gap-6 mb-8">
+
+<!-- BOTÃO -->
+
+<div class="card rounded-2xl p-5">
+
+<h3 class="text-cyan-400 font-black text-center text-xl mb-4">
+🎯 TAMANHO DO BOTÃO
+</h3>
+
+<div class="grid grid-cols-4 gap-3">
+
+<button class="sizeBtn btn bg-[#111122] border border-gray-700 rounded-xl py-3 font-black" data-size="45">45</button>
+
+<button class="sizeBtn btn bg-[#111122] border border-gray-700 rounded-xl py-3 font-black" data-size="55">55</button>
+
+<button class="sizeBtn btn bg-[#111122] border border-gray-700 rounded-xl py-3 font-black active" data-size="65">65</button>
+
+<button class="sizeBtn btn bg-[#111122] border border-gray-700 rounded-xl py-3 font-black" data-size="75">75</button>
+
+</div>
+
+</div>
+
+<!-- ESTILO -->
+
+<div class="card rounded-2xl p-5">
+
+<h3 class="text-pink-400 font-black text-center text-xl mb-4">
+⚡ ESTILO DE JOGO
+</h3>
+
+<div class="grid grid-cols-3 gap-3">
+
+<button class="styleBtn btn bg-[#111122] border border-gray-700 rounded-xl py-3 font-black active" data-style="agressivo">Rush</button>
+
+<button class="styleBtn btn bg-[#111122] border border-gray-700 rounded-xl py-3 font-black" data-style="equilibrado">Misto</button>
+
+<button class="styleBtn btn bg-[#111122] border border-gray-700 rounded-xl py-3 font-black" data-style="defensivo">Safe</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAIS CONFIG -->
+
+<div class="grid md:grid-cols-4 gap-5 mb-8">
+
+<!-- FPS -->
+
+<div class="card rounded-2xl p-5">
+
+<h3 class="text-center font-black text-lg mb-3">
+📶 FPS
+</h3>
+
+<select id="fps"
+class="w-full bg-[#111122] border border-gray-700 rounded-xl p-3 font-bold">
+
+<option>60 FPS</option>
+<option>90 FPS</option>
+<option>120 FPS</option>
+
+</select>
+
+</div>
+
+<!-- TOQUE -->
+
+<div class="card rounded-2xl p-5">
+
+<h3 class="text-center font-black text-lg mb-3">
+👆 VELOCIDADE DE TOQUE
+</h3>
+
+<select id="toque"
+class="w-full bg-[#111122] border border-gray-700 rounded-xl p-3 font-bold">
+
+<option>Ultra Rápido ⚡</option>
+<option>Precisão 🎯</option>
+<option>Competitivo 🚀</option>
+<option>Capinha 🔥</option>
+
+</select>
+
+</div>
+
+<!-- PONTEIRO -->
+
+<div class="card rounded-2xl p-5">
+
+<h3 class="text-center font-black text-lg mb-3">
+🖱️ VELOCIDADE DO PONTEIRO
+</h3>
+
+<select id="ponteiro"
+class="w-full bg-[#111122] border border-gray-700 rounded-xl p-3 font-bold">
+
+<option>Baixa</option>
+<option>Média</option>
+<option>Alta</option>
+<option>Muito Alta</option>
+<option>Ultra Rápida ⚡</option>
+
+</select>
+
+</div>
+
+<!-- IA -->
+
+<div class="card rounded-2xl p-5">
+
+<h3 class="text-center font-black text-lg mb-3">
+🧠 IA MODE
+</h3>
+
+<select id="ia"
+class="w-full bg-[#111122] border border-gray-700 rounded-xl p-3 font-bold">
+
+<option>Precisão</option>
+<option>Capinha</option>
+<option>HS Fácil</option>
+<option>Competitivo</option>
+
+</select>
+
+</div>
+
+</div>
+
+<!-- BOTÃO -->
+
+<button onclick="gerarSensi()"
+class="btn btn-ia w-full py-5 rounded-3xl text-2xl font-black anim mb-8">
+
+🤖 GERAR SENSIBILIDADE IA
+
+</button>
+
+<!-- RESULTADOS -->
+
+<div id="resultado" class="hidden fade">
+
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+
+<div class="result-card rounded-2xl p-5 text-center">
+<p class="text-gray-400 text-sm font-bold">GERAL</p>
+<h1 id="geral" class="text-3xl font-black mt-2">0</h1>
+</div>
+
+<div class="result-card rounded-2xl p-5 text-center">
+<p class="text-gray-400 text-sm font-bold">PONTO</p>
+<h1 id="red" class="text-3xl font-black mt-2">0</h1>
+</div>
+
+<div class="result-card rounded-2xl p-5 text-center">
+<p class="text-gray-400 text-sm font-bold">2X</p>
+<h1 id="dois" class="text-3xl font-black mt-2">0</h1>
+</div>
+
+<div class="result-card rounded-2xl p-5 text-center">
+<p class="text-gray-400 text-sm font-bold">4X</p>
+<h1 id="quatro" class="text-3xl font-black mt-2">0</h1>
+</div>
+
+<div class="result-card rounded-2xl p-5 text-center">
+<p class="text-gray-400 text-sm font-bold">AWM</p>
+<h1 id="awm" class="text-3xl font-black mt-2">0</h1>
+</div>
+
+<div class="result-card rounded-2xl p-5 text-center">
+<p class="text-gray-400 text-sm font-bold">OLHADINHA</p>
+<h1 id="olho" class="text-3xl font-black mt-2">0</h1>
+</div>
+
+</div>
+
+<!-- CONFIG -->
+
+<div class="card rounded-3xl p-6 mt-8">
+
+<h2 class="text-2xl font-black text-cyan-400 mb-4">
+🔥 CONFIGURAÇÃO RECOMENDADA
+</h2>
+
+<div class="grid md:grid-cols-2 gap-4 text-lg">
+
+<p>✅ DPI: <span id="dpi" class="font-black text-yellow-400"></span></p>
+
+<p>✅ HUD: <span id="hud" class="font-black text-pink-400"></span></p>
+
+<p>✅ Resolução: <span id="resolucao" class="font-black text-cyan-400"></span></p>
+
+<p>✅ Melhor mira: <span id="mira" class="font-black text-green-400"></span></p>
+
+<p>✅ Velocidade: <span id="velocidade" class="font-black text-orange-400"></span></p>
+
+<p>✅ Ponteiro: <span id="velPonteiro" class="font-black text-cyan-400"></span></p>
+
+<p>✅ IA detectou: <span id="detectar" class="font-black text-red-400"></span></p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let tamanho = 65;
+let estilo = "agressivo";
+
+/* BOTÃO */
+
+document.querySelectorAll(".sizeBtn").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+document.querySelectorAll(".sizeBtn").forEach(b=>{
+b.classList.remove("active");
+});
+
+btn.classList.add("active");
+
+tamanho = parseInt(btn.dataset.size);
+
+});
+
+});
+
+/* ESTILO */
+
+document.querySelectorAll(".styleBtn").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+document.querySelectorAll(".styleBtn").forEach(b=>{
+b.classList.remove("active");
+});
+
+btn.classList.add("active");
+
+estilo = btn.dataset.style;
+
+});
+
+});
+
+/* RANDOM */
+
+function rnd(min,max){
+return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+/* IA INTELIGENTE */
+
+function gerarSensi(){
+
+const celular =
+document.getElementById("celular").value.toLowerCase();
+
+const fps =
+document.getElementById("fps").value;
+
+const ponteiro =
+document.getElementById("ponteiro").value;
+
+let base = 120;
+
+/* IA POR MARCA */
+
+if(celular.includes("iphone")){
+base = 180;
+}
+
+else if(celular.includes("samsung")){
+base = 150;
+}
+
+else if(
+celular.includes("redmi") ||
+celular.includes("poco") ||
+celular.includes("xiaomi")
+){
+base = 165;
+}
+
+else if(celular.includes("moto")){
+base = 135;
+}
+
+else if(celular.includes("infinix")){
+base = 145;
+}
+
+/* FPS */
+
+if(fps.includes("120")){
+base += 15;
+}
+
+else if(fps.includes("90")){
+base += 8;
+}
+
+/* ESTILO */
+
+if(estilo==="agressivo"){
+base += 10;
+}
+
+if(estilo==="defensivo"){
+base -= 10;
+}
+
+/* TAMANHO */
+
+if(tamanho>=70){
+base += 5;
+}
+
+/* RESULTADOS */
+
+document.getElementById("geral").innerText = base;
+
+document.getElementById("red").innerText = base >= 170 ? rnd(95,100) : rnd(88,95);
+
+document.getElementById("dois").innerText = rnd(80,95);
+
+document.getElementById("quatro").innerText = rnd(70,88);
+
+document.getElementById("awm").innerText = rnd(35,65);
+
+document.getElementById("olho").innerText = rnd(85,100);
+
+/* CONFIG IA */
+
+let dpi = rnd(500,900);
+
+if(celular.includes("iphone")){
+dpi = rnd(400,650);
+}
+
+if(celular.includes("poco") || celular.includes("xiaomi")){
+dpi = rnd(650,900);
+}
+
+document.getElementById("dpi").innerText = dpi;
+
+document.getElementById("velPonteiro").innerText =
+ponteiro;
+
+/* CONFIGS */
+
+const huds = [
+"HUD Rush",
+"HUD Competitivo",
+"HUD Personalizado",
+"Duas mãos"
+];
+
+const resolucoes = [
+"Ultra",
+"HDR",
+"Alta",
+"Suave"
+];
+
+const miras = [
+"Capinha",
+"Precisão",
+"HS Fácil",
+"Arrasto"
+];
+
+const velocidade = [
+"Rápida",
+"Muito rápida",
+"Controlada"
+];
+
+/* IA DETECTOU */
+
+let detectarTexto = "Excelente precisão";
+
+if(base >= 180){
+detectarTexto = "Taxa alta de capa";
+}
+
+else if(base >= 160){
+detectarTexto = "Rush extremamente rápido";
+}
+
+else if(base <= 130){
+detectarTexto = "Melhor estabilidade";
+}
+
+document.getElementById("hud").innerText =
+huds[rnd(0,huds.length-1)];
+
+document.getElementById("resolucao").innerText =
+resolucoes[rnd(0,resolucoes.length-1)];
+
+document.getElementById("mira").innerText =
+miras[rnd(0,miras.length-1)];
+
+document.getElementById("velocidade").innerText =
+velocidade[rnd(0,velocidade.length-1)];
+
+document.getElementById("detectar").innerText =
+detectarTexto;
+
+document.getElementById("resultado").classList.remove("hidden");
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
